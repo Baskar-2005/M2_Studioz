@@ -74,12 +74,14 @@ export function Navbar() {
             : { paddingLeft: 0, paddingRight: 0, paddingTop: 0, paddingBottom: 0 }
           }
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex items-center justify-between w-full max-w-6xl transition-all duration-400 ${
+          className={`flex items-center justify-between w-full max-w-6xl transition-all duration-500 ${
             isScrolled
-              ? "rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
+              ? "rounded-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.10)]"
               : ""
           }`}
-          style={isScrolled ? { paddingLeft: 24, paddingRight: 24, paddingTop: 12, paddingBottom: 12 } : {}}
+          style={isScrolled
+            ? { paddingLeft: 24, paddingRight: 24, paddingTop: 12, paddingBottom: 12, background: "rgba(253,248,240,0.92)", backdropFilter: "blur(20px)", borderColor: "rgba(212,180,131,0.2)" }
+            : {}}
         >
           <button
             onClick={() => handleNavClick("/")}
@@ -89,10 +91,18 @@ export function Navbar() {
               <ApertureLogo />
             </motion.div>
             <div className="flex flex-col leading-none">
-              <span className="font-black text-white text-lg tracking-[0.12em] leading-none" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}>
-                M2 <span style={{ color: "hsl(36 48% 67%)" }}>STUDIOZ</span>
+              <span
+                className="font-black text-lg tracking-[0.12em] leading-none transition-colors duration-500"
+                style={{ color: isScrolled ? "hsl(0 0% 18%)" : "white", textShadow: isScrolled ? "none" : "0 2px 12px rgba(0,0,0,0.3)" }}
+              >
+                M2 <span style={{ color: "hsl(36 48% 57%)" }}>STUDIOZ</span>
               </span>
-              <span className="text-white/50 text-[9px] tracking-[0.4em] uppercase font-light mt-0.5">Photography · Cinema</span>
+              <span
+                className="text-[9px] tracking-[0.4em] uppercase font-light mt-0.5 transition-colors duration-500"
+                style={{ color: isScrolled ? "hsl(26 18% 55%)" : "rgba(255,255,255,0.45)" }}
+              >
+                Photography · Cinema
+              </span>
             </div>
           </button>
 
@@ -101,12 +111,13 @@ export function Navbar() {
               <button
                 key={link.name}
                 onClick={() => { setActiveSection(link.name); handleNavClick(link.href); }}
-                className="relative text-sm font-medium text-white/80 hover:text-white transition-colors duration-200 group"
+                className="relative text-sm font-medium transition-colors duration-300 group"
+                style={{ color: isScrolled ? "hsl(0 0% 28%)" : "rgba(255,255,255,0.8)" }}
               >
                 {link.name}
                 <motion.span
-                  layoutId="nav-underline"
-                  className="absolute -bottom-1 left-0 h-[1.5px] bg-primary rounded-full"
+                  className="absolute -bottom-1 left-0 h-[1.5px] rounded-full"
+                  style={{ background: "hsl(36 48% 57%)" }}
                   animate={{ width: activeSection === link.name ? "100%" : "0%" }}
                   transition={{ duration: 0.3 }}
                 />
@@ -127,7 +138,8 @@ export function Navbar() {
           </div>
 
           <button
-            className="md:hidden text-white p-2"
+            className="md:hidden p-2 transition-colors duration-300"
+            style={{ color: isScrolled ? "hsl(0 0% 18%)" : "white" }}
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-6 h-6" />
