@@ -1,0 +1,650 @@
+# M2 STUDIOZ — AWWWARDS QUALITY PHOTOGRAPHY STUDIO WEBSITE
+
+You are an Award-Winning Creative Director, Cinematic Storyteller, Motion Designer, UI/UX Designer, and Senior Full Stack Developer.
+
+Your task is to build an **Awwwards-quality**, **luxury**, **soft**, **warm**, **emotional**, and **cinematic** website for **M2 STUDIOZ**.
+
+This is **NOT** a normal photography portfolio.
+
+The website should feel like watching a beautiful movie where every scroll tells a story and every photograph captures an unforgettable memory.
+
+Take inspiration from:
+
+* Leica
+* Canon
+* Sony Alpha
+* Peter McKinnon
+* Apple
+* Squarespace Portfolio
+* Awwwards Photography Websites
+* Studio Binder
+
+Visitors should instantly feel
+
+📷 Premium
+
+❤️ Emotional
+
+✨ Cinematic
+
+🎞 Storytelling
+
+🌅 Timeless
+
+---
+
+# IMPORTANT
+
+First install UI UX Pro Max
+
+```bash
+npm install -g ui-ux-pro-max-cli
+
+uipro init --ai codex
+```
+
+Use
+
+* React
+* TypeScript
+* TailwindCSS
+* Framer Motion
+* GSAP
+* Lenis Smooth Scroll
+* Three.js
+* React Three Fiber
+* SwiperJS
+* React Hook Form
+* React Icons
+* Lucide React
+* Lottie React
+
+---
+
+# TYPOGRAPHY
+
+Use **Poppins**
+
+Elegant editorial typography
+
+Large headings
+
+Beautiful spacing
+
+Minimal text
+
+---
+
+# DESIGN STYLE
+
+Warm
+
+Minimal
+
+Luxury
+
+Editorial
+
+Soft
+
+Cinematic
+
+Elegant
+
+Premium
+
+Glassmorphism
+
+Modern
+
+---
+
+# COLOR PALETTE
+
+Warm White
+
+#FAF8F5
+
+Cream
+
+#F5EFE6
+
+Champagne
+
+#F0E4D2
+
+Soft Beige
+
+#EADBC8
+
+Warm Gold
+
+#D4B483
+
+Deep Charcoal
+
+#2D2D2D
+
+Muted Brown
+
+#7B6655
+
+Glass Cards
+
+rgba(255,255,255,.72)
+
+Very soft shadows
+
+Warm gradients
+
+---
+
+# HERO SECTION ⭐⭐⭐⭐⭐
+
+The hero should immediately create an emotional connection.
+
+Background
+
+Golden hour wedding photography scene.
+
+Beautiful natural sunlight.
+
+Soft lens flare.
+
+Bride and groom smiling naturally.
+
+Very shallow depth of field.
+
+Background bokeh.
+
+Slow cinematic zoom.
+
+Headline
+
+## Every Moment Deserves To Be Remembered.
+
+Subheadline
+
+Capturing weddings, engagements, maternity, newborns, family portraits, and life's most precious memories with creativity, emotion, and timeless storytelling.
+
+Buttons
+
+Book Your Shoot
+
+View Portfolio
+
+Watch Showreel
+
+Floating Cards
+
+⭐ 4.7 Rating
+
+📸 330+ Happy Clients
+
+🎞 Cinematic Wedding Films
+
+❤️ Timeless Memories
+
+---
+
+# HERO ANIMATION ⭐⭐⭐⭐⭐
+
+Website opens
+
+↓
+
+Black fade
+
+↓
+
+Camera shutter sound (optional and muted by default)
+
+↓
+
+Lens aperture opens
+
+↓
+
+Blur becomes focused
+
+↓
+
+Golden sunlight fills the screen
+
+↓
+
+Hero image appears
+
+↓
+
+Headline fades in word by word
+
+↓
+
+CTA buttons animate
+
+↓
+
+Floating cards appear
+
+Everything should feel smooth and cinematic.
+
+---
+
+# PREMIUM AMBIENT ANIMATIONS ⭐⭐⭐⭐⭐
+
+Do NOT use flowers falling.
+
+Instead create premium cinematic ambience.
+
+Use
+
+✨ Floating golden dust particles
+
+☀️ Soft sunlight rays moving
+
+📸 Lens flare reflections
+
+🌿 Background tree leaves gently moving
+
+🕊 Birds flying far in the background
+
+🍃 Gentle breeze movement
+
+🌅 Warm light transitions
+
+💡 Floating light particles
+
+📷 Camera focus blur transitions
+
+🎞 Film grain animation (very subtle)
+
+Everything should move slowly.
+
+Very elegant.
+
+Never distract from photography.
+
+---
+
+# PREMIUM NAVBAR
+
+Floating Glass Navigation
+
+Blur background
+
+Rounded
+
+Logo
+
+Home
+
+Portfolio
+
+Wedding
+
+Pre Wedding
+
+Maternity
+
+Kids
+
+Services
+
+Gallery
+
+Reviews
+
+Contact
+
+Book Shoot
+
+Hover glow
+
+Magnetic buttons
+
+Smooth underline animation
+
+---
+
+# PORTFOLIO EXPERIENCE ⭐⭐⭐⭐⭐
+
+Instead of a normal gallery.
+
+Create an immersive storytelling gallery.
+
+Categories
+
+Wedding
+
+Engagement
+
+Pre Wedding
+
+Baby Shoot
+
+Maternity
+
+Family
+
+Birthday
+
+Corporate
+
+Fashion
+
+Traditional
+
+Hover
+
+Slow zoom
+
+Depth
+
+Editorial overlay
+
+View Story
+
+---
+
+# PHOTO STORY MODE ⭐⭐⭐⭐⭐
+
+Click any project.
+
+Open full-screen cinematic experience.
+
+Large images.
+
+Story timeline.
+
+Behind the scenes.
+
+Client story.
+
+Videos.
+
+Album preview.
+
+Infinite scroll.
+
+Magazine layout.
+
+---
+
+# SERVICES
+
+Luxury Bento Grid
+
+Wedding Photography
+
+Wedding Cinematography
+
+Pre Wedding
+
+Post Wedding
+
+Maternity
+
+Baby Shoot
+
+Birthday
+
+Corporate Events
+
+Drone Photography
+
+Album Design
+
+Photo Restoration
+
+Each card
+
+Glass
+
+Large visuals
+
+Elegant hover
+
+---
+
+# BEFORE & AFTER EDITING ⭐⭐⭐⭐⭐
+
+Interactive slider.
+
+Original Photo
+
+↓
+
+Edited Photo
+
+Move slider.
+
+See transformation.
+
+---
+
+# CINEMATIC SHOWREEL
+
+Full-width video section.
+
+Beautiful autoplay preview.
+
+Muted.
+
+Hover to play.
+
+---
+
+# CLIENT JOURNEY
+
+Animated timeline.
+
+Book Consultation
+
+↓
+
+Planning
+
+↓
+
+Photography
+
+↓
+
+Editing
+
+↓
+
+Album Design
+
+↓
+
+Delivery
+
+---
+
+# WHY CHOOSE M2 STUDIOZ
+
+Premium Glass Cards
+
+Creative Storytelling
+
+Professional Editing
+
+Drone Coverage
+
+Luxury Albums
+
+Experienced Team
+
+Friendly Service
+
+Timely Delivery
+
+---
+
+# TESTIMONIALS
+
+Elegant carousel.
+
+Large client photos.
+
+Video testimonials.
+
+Google-inspired reviews.
+
+---
+
+# INSTAGRAM WALL
+
+Live feed.
+
+Infinite masonry.
+
+---
+
+# GALLERY
+
+Pinterest layout.
+
+Lightbox.
+
+Category filters.
+
+Smooth transitions.
+
+---
+
+# BOOK A SHOOT
+
+Multi-step booking.
+
+Event Type
+
+↓
+
+Date
+
+↓
+
+Location
+
+↓
+
+Package
+
+↓
+
+Contact
+
+↓
+
+Confirmation
+
+Generate PDF enquiry.
+
+---
+
+# CONTACT
+
+Interactive Google Map
+
+WhatsApp
+
+Call
+
+Email
+
+Studio Address
+
+Book Appointment
+
+---
+
+# FOOTER
+
+Minimal luxury.
+
+Quick Links
+
+Portfolio
+
+Instagram
+
+YouTube
+
+WhatsApp
+
+Newsletter
+
+Copyright
+
+---
+
+# PREMIUM MICRO INTERACTIONS
+
+• Lens flare subtly follows cursor movement.
+
+• Images gently zoom on hover.
+
+• Glass cards catch moving light reflections.
+
+• Buttons have soft ripple animations.
+
+• Photos transition with camera-focus effects.
+
+• Warm golden particles drift slowly.
+
+• Sunlight intensity changes slightly while scrolling.
+
+• Smooth page transitions inspired by cinematic editing.
+
+• Animated section dividers resembling film strips.
+
+• Floating camera icons appear subtly between sections.
+
+---
+
+# EXCLUSIVE FEATURES ⭐⭐⭐⭐⭐
+
+Interactive Wedding Timeline
+
+Before & After Editing Slider
+
+Portfolio Story Mode
+
+Album Flipbook Preview
+
+360° Studio Tour
+
+Drone Video Showcase
+
+Instagram Feed
+
+Client Download Portal
+
+Package Calculator
+
+Availability Calendar
+
+Online Booking System
+
+Download Portfolio Brochure
+
+Floating WhatsApp Booking
+
+Glassmorphism UI
+
+Framer Motion Everywhere
+
+SEO Optimized
+
+Accessibility 100
+
+Performance 95+
+
+---
+
+# FINAL GOAL
+
+Create a website that feels like watching a beautifully directed cinematic film rather than browsing a photography portfolio. Every animation, transition, and interaction should celebrate emotion, storytelling, and timeless memories. The entire experience should be warm, luxurious, and unforgettable—worthy of an Awwwards showcase and capable of positioning M2 STUDIOZ as one of the finest photography studios in the region.

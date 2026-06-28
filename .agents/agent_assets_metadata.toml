@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "6KeK9rtccpJZviKH38JL8"
+uri = "file://artifacts/m2-studioz/public/images/hero-bg.png"
+type = "image"
+title = "hero wedding bg"
+
+[[generated]]
+id = "mJsCGpC-WHpErve3iU1TC"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-1.png"
+type = "image"
+title = "wedding portrait"
+
+[[generated]]
+id = "mJnBga29EfvZqpr0L2xF-"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-2.png"
+type = "image"
+title = "pre-wedding shoot"
+
+[[generated]]
+id = "D-0ayh9aF3twXQ8DSzvfI"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-3.png"
+type = "image"
+title = "maternity photo"
+
+[[generated]]
+id = "BfejUoNmbs274kkb9fzq4"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-4.png"
+type = "image"
+title = "newborn baby"
+
+[[generated]]
+id = "Az7Ukclqr7ZLZFfCrUO5l"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-5.png"
+type = "image"
+title = "family portrait"
+
+[[generated]]
+id = "8j6ohgbsitYWQtDSL49tP"
+uri = "file://artifacts/m2-studioz/public/images/portfolio-6.png"
+type = "image"
+title = "birthday shoot"
+
+[[generated]]
+id = "v9zoQEQVDrCYezuM-w9G6"
+uri = "file://artifacts/m2-studioz/public/images/before.png"
+type = "image"
+title = "before edit photo"
+
+[[generated]]
+id = "vV0h1jK7z8Wx_9CfKEWzU"
+uri = "file://artifacts/m2-studioz/public/images/after.png"
+type = "image"
+title = "after edit photo"
