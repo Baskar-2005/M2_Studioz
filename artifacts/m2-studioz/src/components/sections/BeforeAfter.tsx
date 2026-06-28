@@ -1,117 +1,177 @@
-import { useState, useRef, useCallback } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { motion, useInView, useSpring, useMotionValue } from "framer-motion";
 
 export function BeforeAfter() {
-  const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
-  const updateSlider = useCallback((clientX: number) => {
+  const raw = useMotionValue(50);
+  const sliderPos = useSpring(raw, { stiffness: 200, damping: 30 });
+
+  const [displayPos, setDisplayPos] = useState(50);
+  useEffect(() => sliderPos.on("change", v => setDisplayPos(Math.round(v))), [sliderPos]);
+
+  const getPos = useCallback((clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    setSliderPos((x / rect.width) * 100);
-  }, []);
+    const x = Math.max(4, Math.min(clientX - rect.left, rect.width - 4));
+    raw.set((x / rect.width) * 100);
+    setHasInteracted(true);
+  }, [raw]);
 
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseUp = () => setIsDragging(false);
+  const onMouseDown = (e: React.MouseEvent) => { setIsDragging(true); getPos(e.clientX); };
+  const onMouseMove = useCallback((e: React.MouseEvent) => { if (isDragging) getPos(e.clientX); }, [isDragging, getPos]);
+  const onMouseUp = () => setIsDragging(false);
+  const onTouchStart = (e: React.TouchEvent) => { setIsDragging(true); getPos(e.touches[0].clientX); };
+  const onTouchMove = useCallback((e: React.TouchEvent) => { getPos(e.touches[0].clientX); }, [getPos]);
+  const onTouchEnd = () => setIsDragging(false);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!isDragging) return;
-    updateSlider(e.clientX);
-  }, [isDragging, updateSlider]);
-
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    updateSlider(e.touches[0].clientX);
-  }, [updateSlider]);
+  useEffect(() => {
+    if (isInView && !hasInteracted) {
+      let t = 50;
+      const interval = setInterval(() => {
+        t = t > 25 ? t - 0.8 : t < 25 ? 25 : t;
+        raw.set(t);
+        if (t <= 25) clearInterval(interval);
+      }, 16);
+      return () => clearInterval(interval);
+    }
+  }, [isInView, hasInteracted, raw]);
 
   return (
-    <section id="editing" className="py-24 px-4 bg-background">
+    <section id="editing" className="py-24 px-4 bg-background" ref={sectionRef}>
       <div className="container mx-auto max-w-5xl">
         <motion.div
-          ref={sectionRef}
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
           <p className="text-primary font-medium tracking-[0.3em] uppercase text-sm mb-4">The M2 Touch</p>
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6">Before & After</h2>
-          <p className="text-muted text-lg max-w-2xl mx-auto">
-            See the transformation our editing brings — from a raw capture to a cinematic masterpiece.
+          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-5">Before &amp; After</h2>
+          <p className="text-muted text-base max-w-xl mx-auto">
+            From a raw capture to a cinematic masterpiece — drag to reveal the M2 STUDIOZ edit.
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative rounded-3xl overflow-hidden shadow-2xl cursor-col-resize select-none"
-          style={{ aspectRatio: "1 / 1", maxHeight: "600px" }}
-          ref={containerRef}
-          onMouseDown={handleMouseDown}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          onMouseMove={handleMouseMove}
-          onTouchMove={handleTouchMove}
-          data-testid="before-after-slider"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, delay: 0.2 }}
+          className="relative"
         >
-          <img
-            src="/images/after.png"
-            alt="After editing"
-            className="absolute inset-0 w-full h-full object-cover"
-            draggable={false}
-          />
-
           <div
-            className="absolute inset-0 overflow-hidden"
-            style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+            ref={containerRef}
+            className="relative overflow-hidden rounded-3xl shadow-2xl cursor-col-resize select-none"
+            style={{ aspectRatio: "16/9" }}
+            onMouseDown={onMouseDown}
+            onMouseMove={onMouseMove}
+            onMouseUp={onMouseUp}
+            onMouseLeave={onMouseUp}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            data-testid="before-after-slider"
           >
+            {/* After image (full, behind) */}
             <img
-              src="/images/before.png"
-              alt="Before editing"
+              src="/images/after.png"
+              alt="After — M2 STUDIOZ edited"
               className="absolute inset-0 w-full h-full object-cover"
               draggable={false}
             />
-            <div className="absolute inset-0 bg-gray-900/30" />
-          </div>
 
-          <div
-            className="absolute top-0 bottom-0 w-[3px] bg-white shadow-[0_0_20px_rgba(255,255,255,0.5)]"
-            style={{ left: `${sliderPos}%`, transform: "translateX(-50%)" }}
-          >
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-xl flex items-center justify-center">
-              <div className="flex gap-1">
-                <div className="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-r-[8px] border-r-foreground" />
-                <div className="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[8px] border-l-foreground" />
+            {/* Before image (clipped) */}
+            <motion.div
+              className="absolute inset-0 overflow-hidden"
+              style={{ clipPath: sliderPos.get ? undefined : `inset(0 ${100 - displayPos}% 0 0)` }}
+            >
+              <motion.div
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - displayPos}% 0 0)` }}
+              >
+                <img
+                  src="/images/before.png"
+                  alt="Before — raw photo"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  draggable={false}
+                  style={{ filter: "saturate(0.7) brightness(0.95)" }}
+                />
+                <div className="absolute inset-0 bg-black/20" />
+              </motion.div>
+            </motion.div>
+
+            {/* Slider line */}
+            <motion.div
+              className="absolute top-0 bottom-0 z-20 flex flex-col items-center pointer-events-none"
+              style={{ left: `${displayPos}%`, x: "-50%" }}
+            >
+              <div className="w-[2px] h-full bg-white/90 shadow-[0_0_12px_rgba(255,255,255,0.5)]" />
+              <div className="absolute top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-2xl flex items-center justify-center"
+                style={{ boxShadow: "0 0 0 3px rgba(212,180,131,0.4), 0 8px 30px rgba(0,0,0,0.3)" }}>
+                <div className="flex items-center gap-[3px]">
+                  <svg width="6" height="12" viewBox="0 0 6 12" fill="none">
+                    <path d="M5 1L1 6L5 11" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <svg width="6" height="12" viewBox="0 0 6 12" fill="none">
+                    <path d="M1 1L5 6L1 11" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
               </div>
+            </motion.div>
+
+            {/* Labels */}
+            <div className="absolute top-4 left-4 z-10">
+              <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-widest border border-white/10">
+                Before
+              </span>
             </div>
+            <div className="absolute top-4 right-4 z-10">
+              <span className="text-primary-foreground text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-widest"
+                style={{ background: "linear-gradient(135deg, hsl(36 48% 67%), hsl(32 56% 58%))" }}>
+                After
+              </span>
+            </div>
+
+            {/* Percentage badge */}
+            <div className="absolute bottom-4 right-4 z-10">
+              <span className="bg-black/60 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/10">
+                {100 - displayPos}% revealed
+              </span>
+            </div>
+
+            {/* Hint */}
+            <AnimateHint show={!hasInteracted && isInView} />
           </div>
 
-          <div className="absolute top-4 left-4">
-            <span className="bg-foreground/80 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
-              Before
-            </span>
-          </div>
-          <div className="absolute top-4 right-4">
-            <span className="bg-primary/90 backdrop-blur-sm text-primary-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
-              After
-            </span>
-          </div>
+          <p className="text-center text-muted text-xs mt-5 flex items-center justify-center gap-2">
+            <svg className="w-4 h-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 9l4-4 4 4m0 6l-4 4-4-4" /></svg>
+            Drag to compare raw vs edited
+          </p>
         </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center text-muted text-sm mt-6"
-        >
-          Drag the slider to compare
-        </motion.p>
       </div>
     </section>
+  );
+}
+
+function AnimateHint({ show }: { show: boolean }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: show ? 1 : 0 }}
+      transition={{ delay: 1, duration: 0.6 }}
+      className="absolute inset-0 flex items-center justify-center pointer-events-none z-30"
+    >
+      <motion.div
+        animate={show ? { x: [-20, 20, -20] } : {}}
+        transition={{ duration: 2, repeat: 2, ease: "easeInOut" }}
+        className="bg-black/50 backdrop-blur-md text-white text-xs font-medium px-4 py-2 rounded-full border border-white/20 flex items-center gap-2"
+      >
+        <span>←</span> Drag to compare <span>→</span>
+      </motion.div>
+    </motion.div>
   );
 }

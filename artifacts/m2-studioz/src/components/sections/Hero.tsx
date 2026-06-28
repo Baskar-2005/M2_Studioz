@@ -1,163 +1,253 @@
-import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { Play, ArrowDown } from "lucide-react";
+
+const TICKER = [
+  "Wedding Photography", "·", "Pre-Wedding", "·", "Maternity", "·",
+  "Newborn", "·", "Family", "·", "Drone", "·", "Cinematic Films", "·",
+];
+
+function CharReveal({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+  return (
+    <span className={`inline-flex flex-wrap ${className}`} aria-label={text}>
+      {text.split("").map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ y: "105%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          transition={{ duration: 0.65, delay: delay + i * 0.025, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-block"
+          style={{ whiteSpace: char === " " ? "pre" : "normal" }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
 
 export function Hero() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [mouseNorm, setMouseNorm] = useState({ x: 0.5, y: 0.5 });
+  const [showReel, setShowReel] = useState(false);
+
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 1000], [0, 300]);
-  const scale = useTransform(scrollY, [0, 1000], [1, 1.1]);
+  const bgY = useTransform(scrollY, [0, 700], [0, 150]);
+  const bgScale = useTransform(scrollY, [0, 700], [1, 1.08]);
+  const contentY = useTransform(scrollY, [0, 500], [0, -80]);
+  const contentOpacity = useTransform(scrollY, [0, 350], [1, 0]);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+    const onMove = (e: MouseEvent) => {
+      setMouseNorm({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight });
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
-  const headline = "Every Moment Deserves To Be Remembered.";
-  const words = headline.split(" ");
-
   return (
-    <section className="relative h-[100dvh] w-full overflow-hidden bg-black flex items-center justify-center">
-      {/* Background Image with Parallax & Zoom */}
-      <motion.div 
-        style={{ y, scale }}
-        className="absolute inset-0 z-0"
-      >
-        <div className="absolute inset-0 bg-black/40 z-10" />
-        <img 
-          src="/images/hero-bg.png" 
-          alt="Cinematic Wedding Photography" 
-          className="w-full h-full object-cover opacity-80"
+    <section
+      ref={containerRef}
+      className="relative w-full overflow-hidden bg-black"
+      style={{ height: "100dvh", minHeight: 600 }}
+    >
+      {/* Parallax BG */}
+      <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 z-0 origin-center">
+        <img
+          src="/images/hero-bg.png"
+          alt="M2 STUDIOZ"
+          className="w-full h-full object-cover"
+          style={{ filter: "brightness(0.5) saturate(1.1)" }}
         />
       </motion.div>
 
-      {/* Floating Particles */}
-      <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            initial={{ 
-              opacity: 0, 
-              y: Math.random() * 1000, 
-              x: Math.random() * window.innerWidth 
-            }}
-            animate={{ 
-              opacity: [0, 0.8, 0],
-              y: -100,
-              x: `calc(${Math.random() * 100}vw - 50vw)`
-            }}
-            transition={{
-              duration: Math.random() * 10 + 10,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 5
-            }}
-            className="absolute w-1 h-1 bg-primary rounded-full blur-[1px]"
-          />
-        ))}
-      </div>
+      {/* Gradient overlays */}
+      <div className="absolute inset-0 z-[1]" style={{
+        background: "linear-gradient(105deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.1) 100%)"
+      }} />
+      <div className="absolute inset-0 z-[1]" style={{
+        background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 45%)"
+      }} />
 
-      {/* Lens Flare Effect following cursor */}
-      <motion.div
-        animate={{
-          x: mousePos.x - 150,
-          y: mousePos.y - 150,
+      {/* Cursor spotlight */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none transition-all"
+        style={{
+          background: `radial-gradient(ellipse 500px 400px at ${mouseNorm.x * 100}% ${mouseNorm.y * 100}%, rgba(212,180,131,0.07) 0%, transparent 70%)`
         }}
-        transition={{ type: "spring", damping: 50, stiffness: 200, mass: 0.5 }}
-        className="absolute z-10 w-[300px] h-[300px] bg-primary/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen"
       />
 
-      {/* Content */}
-      <div className="relative z-20 container mx-auto px-4 flex flex-col items-center text-center mt-20">
-        <div className="overflow-hidden mb-6">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white flex flex-wrap justify-center gap-x-4 max-w-6xl leading-tight">
-            {words.map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: 100, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.5 + i * 0.1,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
-        </div>
+      {/* Letterbox accent lines */}
+      <div className="absolute top-0 inset-x-0 h-[2px] z-[3]"
+        style={{ background: "linear-gradient(90deg, transparent 0%, hsl(36 48% 67% / 0.5) 50%, transparent 100%)" }} />
+      <div className="absolute bottom-8 inset-x-0 h-[1px] z-[3] opacity-30"
+        style={{ background: "linear-gradient(90deg, transparent 0%, hsl(36 48% 67% / 0.4) 50%, transparent 100%)" }} />
 
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5 }}
-          className="text-lg md:text-xl text-white/80 max-w-3xl mb-12 font-light"
-        >
-          Capturing weddings, engagements, maternity, newborns, family portraits, and life's most precious memories with creativity, emotion, and timeless storytelling.
-        </motion.p>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.8 }}
-          className="flex flex-col sm:flex-row items-center gap-6"
-        >
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium text-lg w-full sm:w-auto shadow-[0_0_30px_rgba(212,180,131,0.3)] hover:shadow-[0_0_40px_rgba(212,180,131,0.5)] transition-shadow"
-          >
-            Book Your Shoot
-          </motion.button>
-          
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-medium text-lg w-full sm:w-auto hover:bg-white/20 transition-colors"
-          >
-            View Portfolio
-          </motion.button>
-
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-3 text-white font-medium text-lg px-6 py-4 group"
-          >
-            <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all">
-              <Play className="w-5 h-5 ml-1" />
-            </div>
-            Watch Showreel
-          </motion.button>
-        </motion.div>
-      </div>
-
-      {/* Floating Stats */}
-      <motion.div 
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 2.2 }}
-        className="absolute bottom-10 left-0 right-0 z-20 px-4"
+      {/* Main content */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="absolute inset-0 z-10 flex flex-col justify-center px-6 md:px-16 lg:px-24"
       >
-        <div className="container mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { label: "Rating", value: "4.7" },
-              { label: "Happy Clients", value: "330+" },
-              { label: "Wedding Films", value: "Cinematic" },
-              { label: "Memories", value: "Timeless" }
-            ].map((stat, i) => (
-              <div key={i} className="glass-card glass-card-hover rounded-2xl p-4 md:p-6 text-center text-white border-white/10 bg-white/10 backdrop-blur-xl">
-                <div className="text-2xl md:text-3xl font-bold text-primary mb-1">{stat.value}</div>
-                <div className="text-sm md:text-base opacity-80">{stat.label}</div>
-              </div>
-            ))}
+        {/* Badge */}
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="flex items-center gap-3 mb-6"
+        >
+          <div className="h-[1.5px] w-10" style={{ background: "hsl(36 48% 67%)" }} />
+          <span className="text-xs font-semibold tracking-[0.35em] uppercase" style={{ color: "hsl(36 48% 75%)" }}>
+            M2 STUDIOZ — Est. 2015
+          </span>
+        </motion.div>
+
+        {/* Headline — 3 lines */}
+        <div className="mb-8" style={{ fontSize: "clamp(2.6rem, 7vw, 6.5rem)" }}>
+          <div className="overflow-hidden leading-[0.92]">
+            <CharReveal text="Crafting" delay={0.5} className="text-white font-black" />
+          </div>
+          <div className="overflow-hidden leading-[0.92]" style={{ color: "hsl(36 48% 72%)" }}>
+            <CharReveal text="Cinematic" delay={0.65} className="font-black italic" />
+          </div>
+          <div className="overflow-hidden leading-[0.92]">
+            <CharReveal text="Stories." delay={0.8} className="text-white font-black" />
           </div>
         </div>
+
+        {/* Sub-row: tagline + CTAs */}
+        <div className="flex flex-col lg:flex-row lg:items-end gap-8 lg:gap-16">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.4 }}
+            className="text-white/55 text-sm leading-relaxed font-light max-w-[240px]"
+          >
+            Weddings · Maternity · Newborns<br />Family · Corporate — told with cinema-grade artistry.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.6 }}
+            className="flex flex-wrap gap-3"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => { document.querySelector("#book")?.scrollIntoView({ behavior: "smooth" }); }}
+              className="px-7 py-3.5 rounded-xl font-bold text-sm text-[hsl(0_0%_18%)]"
+              style={{
+                background: "linear-gradient(135deg, hsl(36 48% 72%) 0%, hsl(32 52% 58%) 100%)",
+                boxShadow: "0 0 40px rgba(212,180,131,0.35)"
+              }}
+            >
+              Book Your Session
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setShowReel(true)}
+              className="flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-semibold text-white border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-all"
+            >
+              <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
+                style={{ background: "linear-gradient(135deg, hsl(36 48% 72%), hsl(32 52% 58%))" }}>
+                <Play className="w-3 h-3 text-foreground ml-0.5" />
+              </div>
+              Watch Showreel
+            </motion.button>
+          </motion.div>
+
+          {/* Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.8 }}
+            className="hidden xl:flex items-center gap-8 ml-auto"
+          >
+            {[
+              { value: "330+", label: "Clients" },
+              { value: "4.7★", label: "Rating" },
+              { value: "10+", label: "Years" },
+            ].map((s, i) => (
+              <div key={i} className="flex items-center gap-6">
+                {i > 0 && <div className="w-[1px] h-10 bg-white/20" />}
+                <div>
+                  <div className="text-3xl font-black" style={{ color: "hsl(36 48% 72%)" }}>{s.value}</div>
+                  <div className="text-white/40 text-[10px] uppercase tracking-widest font-medium">{s.label}</div>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
       </motion.div>
+
+      {/* Scroll cue */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.2 }}
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+      >
+        <span className="text-white/25 text-[9px] font-semibold tracking-[0.4em] uppercase">Scroll</span>
+        <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
+          <ArrowDown className="w-4 h-4 text-white/30" />
+        </motion.div>
+      </motion.div>
+
+      {/* Service ticker */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.0 }}
+        className="absolute bottom-0 inset-x-0 z-10 overflow-hidden border-t border-white/8"
+        style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(10px)", paddingTop: 10, paddingBottom: 10 }}
+      >
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="flex gap-8 whitespace-nowrap"
+        >
+          {[...TICKER, ...TICKER].map((item, i) => (
+            <span key={i} className={`text-[10px] font-semibold tracking-[0.25em] uppercase ${item === "·" ? "" : "text-white/40"}`}
+              style={item === "·" ? { color: "hsl(36 48% 67%)" } : {}}>
+              {item}
+            </span>
+          ))}
+        </motion.div>
+      </motion.div>
+
+      {/* Showreel modal */}
+      <AnimatePresence>
+        {showReel && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowReel(false)}
+            className="fixed inset-0 z-[100] bg-black/92 backdrop-blur-xl flex items-center justify-center cursor-pointer"
+          >
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.85, opacity: 0 }}
+              transition={{ ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-3xl px-4"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="aspect-video bg-black/60 rounded-2xl flex items-center justify-center border border-white/10">
+                <div className="text-center text-white/30 p-8">
+                  <Play className="w-14 h-14 mx-auto mb-3 opacity-25" />
+                  <p className="text-sm">Showreel coming soon</p>
+                </div>
+              </div>
+              <button onClick={() => setShowReel(false)} className="mt-4 text-white/30 text-sm mx-auto block hover:text-white transition-colors">
+                Close ✕
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

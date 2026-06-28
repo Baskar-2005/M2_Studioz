@@ -1,48 +1,60 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
-import { Camera, Menu, X } from "lucide-react";
+import { useLocation } from "wouter";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "Services", href: "#services" },
-  { name: "Gallery", href: "#gallery" },
+  { name: "Journey", href: "#journey" },
   { name: "Reviews", href: "#reviews" },
   { name: "Contact", href: "#contact" },
 ];
 
+function ApertureLogo() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="hsl(36 48% 67%)" strokeWidth="1.5" />
+      <circle cx="18" cy="18" r="5" fill="hsl(36 48% 67%)" />
+      {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+        const rad = (angle * Math.PI) / 180;
+        const x1 = 18 + 7 * Math.cos(rad);
+        const y1 = 18 + 7 * Math.sin(rad);
+        const x2 = 18 + 14 * Math.cos(rad + 0.5);
+        const y2 = 18 + 14 * Math.sin(rad + 0.5);
+        const x3 = 18 + 14 * Math.cos(rad - 0.5);
+        const y3 = 18 + 14 * Math.sin(rad - 0.5);
+        return (
+          <path
+            key={i}
+            d={`M ${x1} ${y1} L ${x2} ${y2} L ${x3} ${y3} Z`}
+            fill="hsl(36 48% 67%)"
+            opacity="0.7"
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [location, setLocation] = useLocation();
+  const [activeSection, setActiveSection] = useState("Home");
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
     if (href.startsWith("#")) {
-      if (location !== "/") {
-        setLocation("/");
-        setTimeout(() => {
-          const element = document.querySelector(href);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      } else {
-        const element = document.querySelector(href);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     } else {
       setLocation(href);
     }
@@ -51,100 +63,116 @@ export function Navbar() {
   return (
     <>
       <motion.nav
-        initial={{ y: -100, opacity: 0 }}
+        initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex justify-center pt-6 px-4`}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+        className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5"
       >
-        <div
-          className={`flex items-center justify-between px-6 py-3 md:py-4 transition-all duration-500 rounded-full ${
+        <motion.div
+          animate={isScrolled
+            ? { paddingLeft: 24, paddingRight: 24, paddingTop: 10, paddingBottom: 10 }
+            : { paddingLeft: 0, paddingRight: 0, paddingTop: 0, paddingBottom: 0 }
+          }
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className={`flex items-center justify-between w-full max-w-6xl transition-all duration-400 ${
             isScrolled
-              ? "glass-card w-full max-w-5xl"
-              : "w-full max-w-7xl bg-transparent"
+              ? "rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
+              : ""
           }`}
+          style={isScrolled ? { paddingLeft: 24, paddingRight: 24, paddingTop: 12, paddingBottom: 12 } : {}}
         >
-          {/* Logo */}
           <button
             onClick={() => handleNavClick("/")}
-            className="flex items-center gap-2 text-foreground hover:text-primary transition-colors cursor-pointer group"
+            className="flex items-center gap-3 group cursor-pointer"
           >
-            <Camera className="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform duration-300" />
-            <span className="font-bold text-lg md:text-xl tracking-wider">
-              M2 STUDIOZ
-            </span>
+            <motion.div whileHover={{ rotate: 30 }} transition={{ duration: 0.4, ease: "easeOut" }}>
+              <ApertureLogo />
+            </motion.div>
+            <div className="flex flex-col leading-none">
+              <span className="font-black text-white text-lg tracking-[0.12em] leading-none" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}>
+                M2 <span style={{ color: "hsl(36 48% 67%)" }}>STUDIOZ</span>
+              </span>
+              <span className="text-white/50 text-[9px] tracking-[0.4em] uppercase font-light mt-0.5">Photography · Cinema</span>
+            </div>
           </button>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <button
                 key={link.name}
-                onClick={() => handleNavClick(link.href)}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors relative group"
+                onClick={() => { setActiveSection(link.name); handleNavClick(link.href); }}
+                className="relative text-sm font-medium text-white/80 hover:text-white transition-colors duration-200 group"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full" />
+                <motion.span
+                  layoutId="nav-underline"
+                  className="absolute -bottom-1 left-0 h-[1.5px] bg-primary rounded-full"
+                  animate={{ width: activeSection === link.name ? "100%" : "0%" }}
+                  transition={{ duration: 0.3 }}
+                />
               </button>
             ))}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <button
+          <div className="hidden md:flex items-center gap-3">
+            <motion.button
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => handleNavClick("#book")}
-              className="bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium text-sm hover:bg-primary/90 transition-all hover:shadow-[0_0_20px_rgba(212,180,131,0.4)] hover:scale-105 active:scale-95"
+              className="relative overflow-hidden px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground transition-all"
+              style={{ background: "linear-gradient(135deg, hsl(36 48% 72%), hsl(32 56% 60%))" }}
             >
-              Book Shoot
-            </button>
+              <span className="relative z-10">Book a Shoot</span>
+            </motion.button>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-foreground p-2"
+            className="md:hidden text-white p-2"
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-6 h-6" />
           </button>
-        </div>
+        </motion.div>
       </motion.nav>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-md flex flex-col items-center justify-center"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center"
           >
             <button
-              className="absolute top-8 right-8 text-foreground p-2 hover:text-primary transition-colors"
+              className="absolute top-7 right-7 text-white/70 hover:text-white p-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <X className="w-8 h-8" />
+              <X className="w-7 h-7" />
             </button>
-            
-            <div className="flex flex-col items-center gap-8 text-2xl font-medium">
+
+            <div className="flex flex-col items-center gap-6">
               {navLinks.map((link, i) => (
                 <motion.button
                   key={link.name}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: 0.15 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => handleNavClick(link.href)}
-                  className="hover:text-primary transition-colors"
+                  className="text-3xl font-bold text-white/80 hover:text-primary transition-colors"
                 >
                   {link.name}
                 </motion.button>
               ))}
               <motion.button
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.1 }}
+                transition={{ delay: 0.15 + navLinks.length * 0.07 }}
                 onClick={() => handleNavClick("#book")}
-                className="mt-4 bg-primary text-primary-foreground px-8 py-3 rounded-full text-lg hover:bg-primary/90 transition-all"
+                className="mt-4 px-10 py-3.5 rounded-xl font-bold text-foreground text-lg"
+                style={{ background: "linear-gradient(135deg, hsl(36 48% 72%), hsl(32 56% 60%))" }}
               >
-                Book Shoot
+                Book a Shoot
               </motion.button>
             </div>
           </motion.div>
