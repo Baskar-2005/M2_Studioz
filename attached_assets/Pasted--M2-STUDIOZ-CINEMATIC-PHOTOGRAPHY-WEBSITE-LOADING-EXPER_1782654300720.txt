@@ -1,0 +1,261 @@
+# M2 STUDIOZ — CINEMATIC PHOTOGRAPHY WEBSITE LOADING EXPERIENCE
+
+Design a **premium cinematic loading experience** that feels like the opening scene of an award-winning movie rather than a traditional website loader.
+
+The loading animation should tell the emotional journey of photography—from darkness, to focus, to capturing a beautiful memory.
+
+The entire sequence should last **3–5 seconds**, remain smooth at **60 FPS**, and be skippable if the website loads quickly.
+
+Use:
+
+* Framer Motion
+* GSAP
+* SVG Animations
+* Lottie (where appropriate)
+* CSS GPU-accelerated animations
+
+The loading screen should have a warm luxury aesthetic with soft beige, cream, champagne gold, and charcoal colors.
+
+---
+
+# LOADING SEQUENCE
+
+## Scene 1 — Complete Darkness
+
+The screen starts completely black.
+
+A tiny golden light appears in the center.
+
+The light slowly pulses like a camera sensor waking up.
+
+Soft ambient cinematic music can optionally fade in (muted by default).
+
+---
+
+## Scene 2 — Camera Lens Awakens
+
+A realistic camera lens slowly appears.
+
+Lens rings rotate smoothly.
+
+Glass reflections move naturally.
+
+Tiny dust particles float around the lens.
+
+The aperture blades slowly begin opening.
+
+Soft mechanical camera sounds play (optional).
+
+---
+
+## Scene 3 — Focus Animation
+
+The entire screen becomes blurred.
+
+The lens rotates.
+
+Focus rings move.
+
+The blur gradually becomes crystal clear.
+
+A small focus square appears.
+
+It locks onto the center.
+
+Focus confirmation pulse.
+
+---
+
+## Scene 4 — Capturing the Moment
+
+The shutter closes.
+
+↓
+
+Everything goes black.
+
+↓
+
+A realistic shutter click occurs.
+
+↓
+
+The shutter opens again.
+
+↓
+
+A beautiful golden-hour photograph appears.
+
+Very soft cinematic zoom.
+
+---
+
+## Scene 5 — Memory Wall
+
+Several premium photographs float into view.
+
+Wedding
+
+Pre-Wedding
+
+Portrait
+
+Baby Shoot
+
+Family
+
+Drone
+
+Corporate
+
+Each image lands naturally.
+
+Connected by elegant glowing lines.
+
+Photos gently sway.
+
+---
+
+## Scene 6 — Studio Logo Reveal
+
+The floating photographs merge together.
+
+They slowly transform into the **M2 STUDIOZ** logo.
+
+The logo is revealed using a beautiful light sweep.
+
+Soft golden glow.
+
+Minimal particle explosion.
+
+---
+
+## Scene 7 — Welcome Message
+
+Display
+
+### "Capturing Moments That Last Forever"
+
+Subtext
+
+"Preparing your cinematic experience..."
+
+A smooth loading progress bar fills beneath.
+
+The progress bar should resemble a film strip.
+
+---
+
+## Scene 8 — Transition Into Website
+
+The camera lens expands.
+
+It fills the entire screen.
+
+The lens transforms seamlessly into the Hero section.
+
+The Hero image is already visible behind the lens.
+
+No harsh cuts.
+
+The loading screen should naturally become the website.
+
+---
+
+# PREMIUM ANIMATIONS
+
+Throughout the loading experience include
+
+✨ Floating golden dust particles
+
+☀️ Soft sunlight rays
+
+📸 Lens flare reflections
+
+🎞 Very subtle film grain
+
+💡 Warm glowing particles
+
+🌿 Gentle leaf movement outside the blurred background
+
+🕊 Soft birds flying in the far distance
+
+🌅 Warm cinematic color grading
+
+Everything should feel calm and luxurious.
+
+---
+
+# MICRO INTERACTIONS
+
+Lens reflections move with mouse.
+
+Focus ring rotates.
+
+Glass catches light.
+
+Particles react slightly to cursor movement.
+
+Logo glows softly.
+
+Progress bar emits warm light.
+
+---
+
+# LOADING TEXT ROTATION
+
+Rotate through beautiful messages every second.
+
+"Preparing Beautiful Memories..."
+
+"Adjusting Focus..."
+
+"Loading Your Story..."
+
+"Developing Timeless Moments..."
+
+"Almost Ready..."
+
+Fade smoothly between each line.
+
+---
+
+# SOUND DESIGN (Optional)
+
+Muted by default.
+
+Very soft
+
+Camera shutter
+
+Lens focus motor
+
+Film projector click
+
+Gentle ambient piano
+
+Natural wind
+
+No loud effects.
+
+---
+
+# PERFORMANCE
+
+The loading animation should never delay the website unnecessarily.
+
+If assets finish loading early:
+
+Gracefully skip to the final transition.
+
+Animations must be GPU accelerated.
+
+Maintain 60 FPS.
+
+Support reduced-motion accessibility.
+
+---
+
+# FINAL EXPERIENCE
+
+The loading screen should feel like standing behind a professional photographer as they prepare to capture the perfect moment. Every animation—from the lens awakening to the shutter click and the transition into the website—should evoke craftsmanship, emotion, and timeless storytelling. Visitors should remember the loading experience as part of the brand itself, setting the tone for a premium photography portfolio worthy of an Awwwards showcase.
