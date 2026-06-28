@@ -153,36 +153,93 @@ export function Navbar() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center"
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[60] flex flex-col items-center justify-center"
+            style={{
+              background: "rgba(253, 248, 240, 0.75)",
+              backdropFilter: "blur(28px) saturate(1.6)",
+              WebkitBackdropFilter: "blur(28px) saturate(1.6)",
+            }}
           >
+            {/* Subtle inner border glow */}
+            <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "inset 0 0 120px rgba(212,180,131,0.08)" }} />
+
+            {/* Decorative gold lines top & bottom */}
+            <div className="absolute top-0 inset-x-0 h-[1px]" style={{ background: "linear-gradient(90deg, transparent, rgba(212,180,131,0.5), transparent)" }} />
+            <div className="absolute bottom-0 inset-x-0 h-[1px]" style={{ background: "linear-gradient(90deg, transparent, rgba(212,180,131,0.5), transparent)" }} />
+
+            {/* Close button */}
             <button
-              className="absolute top-7 right-7 text-white/70 hover:text-white p-2"
+              className="absolute top-7 right-7 p-2 rounded-full transition-colors"
+              style={{ color: "hsl(0 0% 28%)" }}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <X className="w-7 h-7" />
             </button>
 
-            <div className="flex flex-col items-center gap-6">
+            {/* Logo mark in background */}
+            <div className="absolute opacity-[0.04] pointer-events-none select-none">
+              <svg width="220" height="220" viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="24" fill="none" stroke="hsl(36 48% 57%)" strokeWidth="1.5" />
+                <circle cx="26" cy="26" r="7" fill="hsl(36 48% 57%)" />
+                {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+                  const rad = (angle * Math.PI) / 180;
+                  const x1 = 26 + 10 * Math.cos(rad), y1 = 26 + 10 * Math.sin(rad);
+                  const x2 = 26 + 20 * Math.cos(rad + 0.5), y2 = 26 + 20 * Math.sin(rad + 0.5);
+                  const x3 = 26 + 20 * Math.cos(rad - 0.5), y3 = 26 + 20 * Math.sin(rad - 0.5);
+                  return <path key={i} d={`M${x1} ${y1} L${x2} ${y2} L${x3} ${y3}Z`} fill="hsl(36 48% 57%)" />;
+                })}
+              </svg>
+            </div>
+
+            <div className="flex flex-col items-center gap-5 relative z-10">
+              {/* Studio name */}
+              <motion.p
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 0.45, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-[10px] tracking-[0.5em] uppercase font-light mb-2"
+                style={{ color: "hsl(26 18% 55%)" }}
+              >
+                M2 Studioz
+              </motion.p>
+
               {navLinks.map((link, i) => (
                 <motion.button
                   key={link.name}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 0.1 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-3xl font-bold text-white/80 hover:text-primary transition-colors"
+                  className="relative text-3xl font-bold transition-colors group"
+                  style={{ color: "hsl(0 0% 20%)" }}
                 >
-                  {link.name}
+                  <span className="group-hover:opacity-0 transition-opacity duration-200">{link.name}</span>
+                  <span
+                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 font-bold"
+                    style={{ color: "hsl(36 48% 57%)" }}
+                  >
+                    {link.name}
+                  </span>
                 </motion.button>
               ))}
+
+              {/* Thin gold divider */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 0.35, duration: 0.5 }}
+                className="w-12 h-[1px] my-1"
+                style={{ background: "hsl(36 48% 67%)" }}
+              />
+
               <motion.button
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 + navLinks.length * 0.07 }}
+                transition={{ delay: 0.12 + navLinks.length * 0.07 }}
                 onClick={() => handleNavClick("#book")}
-                className="mt-4 px-10 py-3.5 rounded-xl font-bold text-foreground text-lg"
-                style={{ background: "linear-gradient(135deg, hsl(36 48% 72%), hsl(32 56% 60%))" }}
+                className="px-10 py-3.5 rounded-xl font-bold text-foreground text-base shadow-lg"
+                style={{ background: "linear-gradient(135deg, hsl(36 48% 72%), hsl(32 56% 60%))", boxShadow: "0 4px 24px rgba(212,180,131,0.35)" }}
               >
                 Book a Shoot
               </motion.button>
